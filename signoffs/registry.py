@@ -1,5 +1,5 @@
 """
-    All Behavioural "Types" are loaded in a global registry to they can be accessed anywhere.
+All Behavioural "Types" are loaded in a global registry to they can be accessed anywhere.
 """
 
 from django.core.exceptions import ImproperlyConfigured
@@ -17,7 +17,7 @@ class ObjectRegistry(Registry):
         class_validator = getattr(data, "validate", lambda: True)
         return (
             issubclass(data, self.object_type)
-            and not getattr(data, self.name_attr) in self
+            and getattr(data, self.name_attr) not in self
             and class_validator()
         )
 

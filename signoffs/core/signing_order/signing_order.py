@@ -1,6 +1,7 @@
 """
-    Signoff sequence ordering automation, based on pattern matching Signoff instances to expected Types.
+Signoff sequence ordering automation, based on pattern matching Signoff instances to expected Types.
 """
+
 from typing import Protocol
 
 from django.core.exceptions import ImproperlyConfigured

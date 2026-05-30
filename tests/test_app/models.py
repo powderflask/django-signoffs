@@ -2,6 +2,7 @@
 Some concrete signoff models for the test app
     Demonstrates how to define custom signoffs and approvals using the contrib.approvals models as a basis.
 """
+
 from django.db import models
 from django_fsm import FSMField, transition
 

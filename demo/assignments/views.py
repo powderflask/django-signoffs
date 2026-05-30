@@ -1,6 +1,7 @@
 """
 CRUD and list views for Assignment app
 """
+
 from django.contrib import messages
 from django.shortcuts import HttpResponseRedirect, get_object_or_404, render, reverse
 

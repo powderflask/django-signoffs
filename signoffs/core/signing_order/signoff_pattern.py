@@ -3,6 +3,7 @@ Signing Order pattern matching language. Defines the pattern for a Signing Order
 
 Pattern Matching is backed by regex_match backend (currently not replaceable, but that'd be a nice idea :-)
 """
+
 import collections.abc
 from functools import cached_property
 from itertools import chain
@@ -30,9 +31,9 @@ from .regex_match import (
 # Pattern objects are classes and tokens are instances of those classes (useful for testing)
 obj_repr = SimpleNamespace(
     pattern_to_str=lambda obj: obj.__name__,
-    pattern_from_str=lambda name: globals()[name]
-    if name in globals()
-    else __builtins__[name],
+    pattern_from_str=lambda name: (
+        globals()[name] if name in globals() else __builtins__[name]
+    ),
     to_str=lambda obj: type(obj).__name__,
 )
 

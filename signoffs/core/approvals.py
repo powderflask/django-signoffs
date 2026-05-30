@@ -1,13 +1,14 @@
 """
-    An Approval manages logic for collecting and sequencing one or more Signoffs.
+An Approval manages logic for collecting and sequencing one or more Signoffs.
 
-    `Approval Types` are registered subclasses of AbstractApproval
-     - they define the behaviour, sequencing logic, and state transition logic for an Approval instance.
+`Approval Types` are registered subclasses of AbstractApproval
+ - they define the behaviour, sequencing logic, and state transition logic for an Approval instance.
 
-    Persistence layer for `Approval` state is provided by a `Stamp` model (think "Stamp of Approval" or TimeStamp)
-     - one concrete `Stamp` model can back any number of Approval Types
-     - an `Approval` provides the business and presentation logic for a `Stamp` instance.
+Persistence layer for `Approval` state is provided by a `Stamp` model (think "Stamp of Approval" or TimeStamp)
+ - one concrete `Stamp` model can back any number of Approval Types
+ - an `Approval` provides the business and presentation logic for a `Stamp` instance.
 """
+
 from typing import Callable, Optional, Type, Union
 
 from django.apps import apps

@@ -1,6 +1,7 @@
 """
 Article CRUD, Comment, Publication, and utility Views
 """
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.shortcuts import HttpResponseRedirect, get_object_or_404, redirect, render

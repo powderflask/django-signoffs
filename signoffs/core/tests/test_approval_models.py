@@ -1,6 +1,7 @@
 """
 App-independent tests for Approval models - no app logic
 """
+
 from django.core import exceptions
 from django.core.exceptions import PermissionDenied
 from django.test import SimpleTestCase, TestCase

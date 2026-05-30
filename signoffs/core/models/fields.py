@@ -1,6 +1,7 @@
 """
-    Custom model fields and relation descriptors
+Custom model fields and relation descriptors
 """
+
 from functools import cached_property
 from typing import Type, Union
 
@@ -82,14 +83,15 @@ class RelatedSignoffDescriptor:
 
 
 class SignoffOneToOneField(models.OneToOneField):
-    """ A normal OneToOneField with a signoff id so its type can be determined before it is assigned a value """
+    """A normal OneToOneField with a signoff id so its type can be determined before it is assigned a value"""
+
     def __init__(self, *args, signoff_id, **kwargs):
         super().__init__(*args, **kwargs)
         self.signoff_id = signoff_id
 
     def deconstruct(self):
         name, path, args, kwargs = super().deconstruct()
-        kwargs['signoff_id'] = self.signoff_id
+        kwargs["signoff_id"] = self.signoff_id
         return name, path, args, kwargs
 
 

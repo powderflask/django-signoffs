@@ -1,6 +1,7 @@
 """
 App-dependent tests for signoff forms - requires models that can be saved, etc.
 """
+
 from django.core import exceptions
 from django.test import TestCase
 
@@ -59,9 +60,7 @@ class SignoffFormWithRelationTests(TestCase):
         bf = self.get_form(report=r)
         self.assertTrue(bf.is_valid())
         v = bf.sign(user=u)
-        signet = models.ReportSignet.objects.select_related("report").get(
-            pk=v.pk
-        )
+        signet = models.ReportSignet.objects.select_related("report").get(pk=v.pk)
         self.assertEqual(v.report, r)
         report = models.Report.objects.prefetch_related("signatories").get(pk=r.pk)
         self.assertEqual(report.signatories.count(), 1)

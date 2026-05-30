@@ -1,6 +1,7 @@
 """
-    Convenience methods for common tasks
+Convenience methods for common tasks
 """
+
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 

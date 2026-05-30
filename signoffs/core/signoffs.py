@@ -1,12 +1,13 @@
 """
-    A Signoff defines the business and presentation logic for collecting a single "signature"
+A Signoff defines the business and presentation logic for collecting a single "signature"
 
-    Signoff Types are registered subclasses of AbstractSignoff
-        - they define the behaviour for a Signoff.
-    Persistence layer for Signoff state is provided by a Signet model
-        - one concrete Signet model can back any number of Signoff Types
-        - can think of a Signoff instance as the strategy for managing a Signet instance.
+Signoff Types are registered subclasses of AbstractSignoff
+    - they define the behaviour for a Signoff.
+Persistence layer for Signoff state is provided by a Signet model
+    - one concrete Signet model can back any number of Signoff Types
+    - can think of a Signoff instance as the strategy for managing a Signet instance.
 """
+
 from typing import Callable, Optional, Type, Union
 
 from django.apps import apps
@@ -54,7 +55,7 @@ def revoke_signoff(signoff, user, reason="", revokeModel=None, **kwargs):
     # always delete the signet to ensure any FK relations to signet are updated.
     signoff.signet.delete()
     signoff.signet.id = None
-    if revokeModel:   # restore the signet if we are keeping a record of its revocation.
+    if revokeModel:  # restore the signet if we are keeping a record of its revocation.
         signoff.signet.save()
         return revokeModel.objects.create(
             signet=signoff.signet, user=user, reason=reason

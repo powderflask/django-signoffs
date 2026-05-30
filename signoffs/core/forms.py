@@ -21,6 +21,7 @@ To solve this for concrete `Signets` with relational fields, try ONE of these ap
     Use initial data to populate these fields and
     be sure to override `clean()` to validate the extra data.
 """
+
 from typing import Callable, Type, Union
 
 from django import forms

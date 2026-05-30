@@ -1,6 +1,7 @@
 """
 App-dependent tests for signoff models
 """
+
 from django.test import TestCase
 
 from signoffs.core.tests import fixtures
