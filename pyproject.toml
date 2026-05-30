@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "django_signoffs"
 version = "0.3.12"
-requires-python = ">=3.8, <4.0"
+requires-python = ">=3.10, <4.0"
 description = 'A mico-framework for collecting lightweight, non-crypto "signatures" for virtually anything.'
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -23,7 +23,7 @@ classifiers = [
     "Framework :: Django",
 ]
 dependencies = [
-    "django>=3.2,<5.0",
+    "django>=5.2,<6.0",
     "persisting-theory",
     "regex",
 ]
@@ -59,6 +59,8 @@ utils = [
     "build",
     "twine",
     "pip-tools",
+    "uv",
+    "ruff",
 ]
 
 [project.urls]
@@ -91,7 +93,7 @@ push = true
 "docs/source/conf.py" = ['version = "{version}"', 'release = "{version}"']
 
 [tool.black]
-target-version = ["py38","py39","py310","py311"]
+target-version = ["py310","py311", "py312"]
 
 [tool.isort]
 profile = "black"
