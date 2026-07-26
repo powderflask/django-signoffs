@@ -43,6 +43,7 @@ if TYPE_CHECKING:
     from django.db.models import Field
 
     from signoffs.forms import AbstractSignoffRevokeForm
+    from signoffs.models import AbstractApprovalStamp
 
 User = get_user_model()
 
@@ -533,6 +534,17 @@ def get_verify_stamp(approval: AbstractApproval, kwargs, stamp_id_key="stamp_id"
     )
 
 
+def clear_stamp_signatories_cache(stamp: AbstractApprovalStamp):
+    """Clear Django's prefetch cache on the stamp so signatories reflect current DB state.
+
+    The default hook applied after a signoff action is committed, but prior to post-processing that approval.
+    Null operation if the stamp.signatories have not been prefetched.
+    Override by be injected in BasicUserApprovalActions constructor to do something more subtle or smart.
+    """
+    if cache := getattr(stamp, '_prefetched_objects_cache', None):
+        cache.pop('signatories', None)
+
+
 class BasicUserApprovalActions:
     """
     Concrete implementation that handles simple approvals that don't trigger any follow-up actions
@@ -562,6 +574,7 @@ class BasicUserApprovalActions:
         signoff_actions: SignoffRequestActions = None,
         validator: SignoffValidator = None,
         committer: SignoffCommitter = None,
+        post_process_stamp: Callable[[AbstractApprovalStamp], None] = clear_stamp_signatories_cache,
         **kwargs,
     ):
         """
@@ -571,12 +584,14 @@ class BasicUserApprovalActions:
         :param dict data: a dict-like object, typically with the GET or POST data from the request
         :param AbstractApproval approval: the `Approval` that the signoff/revoke actions are applied to.
         :param SignoffRequestActions signoff_actions: object used to sign approvals, or None to use class default
+        :param post_process_stamp: called by default committer post-action hooks to process the stamp following action
         :param kwargs: additional parameters passed through to `signoff_actions_class` initializer
         """
         self.user = user
         self.data = data
         self.approval = approval
         self.verify_stamp = get_verify_stamp(approval, kwargs)
+        self.post_process_stamp = post_process_stamp
         self.validator = validator or self.validator_class(
             user,
             approval,
@@ -645,7 +660,7 @@ class BasicUserApprovalActions:
         """Trigger an approval if the signoff completed approval's signing order"""
         # Force re-load of approval signatories to ensure new signoff is included (e.g., don't use cached signatories)
         # Future: this is pretty hacky.  Must be a cleaner way to reload the related signatories here or add signoff?
-        self.approval.stamp.refresh_from_db()
+        self.post_process_stamp(self.approval.stamp)
         if self.approval.ready_to_approve():
             self.approve()
 
@@ -664,7 +679,7 @@ class BasicUserApprovalActions:
 
     def process_revoked_signoff(self, signoff: AbstractSignoff):
         """Take additional approval-related actions when given signoff has been revoked"""
-        pass
+        self.post_process_stamp(self.approval.stamp)
 
     def is_valid_approval_revoke_request(self):
         """Return True iff user is allowed to revoke the given approval"""
