@@ -63,7 +63,7 @@ persisting-theory==1.0
     # via django-signoffs (pyproject.toml)
 pprintpp==0.4.0
     # via sphinxcontrib-django
-pygments==2.15.1
+pygments==2.20.0
     # via
     #   furo
     #   sphinx
